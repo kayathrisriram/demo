@@ -31,6 +31,7 @@ test("Leave functionality",
         [ "@Smoke","@API"]
         },
     async({page})=>{
+        await page.waitForTimeout(3000)
     await page.goto("https://opensource-demo.orangehrmlive.com/");
     await page.getByPlaceholder("Username").fill("Admin");
     await page.getByPlaceholder("Password").fill("admin123");
