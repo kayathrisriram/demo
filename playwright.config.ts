@@ -23,13 +23,13 @@ export default defineConfig({
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
-  workers: process.env.CI ? 1 : 3,//condition ? a:b //3 to 4 - cpu threshhold
+  workers: process.env.CI ? 1 : 1,//condition ? a:b //3 to 4 - cpu threshhold
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  //reporter: 'json',
+  reporter: 'html',
   //reporter:[['html',{open:'on-failure'}]],
   //reporter:[['./customreport.ts']],
   //reporter:"allure-playwright",
-  reporter:[['allure-playwright',{outputFolder:"MyAllureResult"}]],
+  //reporter:[['allure-playwright',{outputFolder:"MyAllureResult"}]],
   //reporter:[['json',{outputFile:'myjson.json'}]],
   //reporter:process.env.CI?'blob':'html',
   //reporter:[['list'],['html',{open:'always'}],['line']],

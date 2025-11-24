@@ -7,6 +7,9 @@ test("Login test@UI",async({page})=>{
     await page.getByPlaceholder('Password').fill('secret_sauce');
     await page.getByRole('button').click();
 })
+
+
+
 //tagging as additional  object 
 test("logout",
     {tag:"@Smoke"},
