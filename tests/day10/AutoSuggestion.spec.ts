@@ -5,6 +5,7 @@ test("autosuggestion ",async () =>
     const browser= await chromium.launch();
     const context=await browser.newContext();
     const page=await context.newPage();
+    await page.waitForTimeout(3000)
     await page.goto("https://www.google.com");
    await page.fill("[aria-label='Search']","playwright")
    

@@ -16,5 +16,29 @@ test("login",async({page})=>{
     const ck=new checkout(page)
     await ck.checkout()
 })
+test("login2",async({page})=>{
+    //to login
+    const loginpage=new LoginFunctionality(page)
+    await loginpage.launchApp()
+    await loginpage.login()
+    // to select product
+    const prodsel=new ProductSelection(page)
+    await prodsel.SelectProduct()
+    //checkout
+    const ck=new checkout(page)
+    await ck.checkout()
+})
+test("login3",async({page})=>{
+    //to login
+    const loginpage=new LoginFunctionality(page)
+    await loginpage.launchApp()
+    await loginpage.login()
+    // to select product
+    const prodsel=new ProductSelection(page)
+    await prodsel.SelectProduct()
+    //checkout
+    const ck=new checkout(page)
+    await ck.checkout()
+})
 
 //test(/loggedin)
