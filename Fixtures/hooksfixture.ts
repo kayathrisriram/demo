@@ -14,7 +14,7 @@ export const test=basetest.extend<hooksfixture>({
         await page.getByPlaceholder('Password').fill('secret_sauce');
         await page.getByRole('button').click();
         //test execution
-        await use(loginfixture)
+        await use(loginfixture) //
         //logout - after use
         await page.waitForSelector(".bm-burger-button")
         await page.locator(".bm-burger-button").click()

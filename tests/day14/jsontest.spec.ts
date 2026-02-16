@@ -4,8 +4,8 @@ import {test,expect} from '@playwright/test'
 import data from "../../TestData/testdata.json"
 import data1 from '../../TestData/recruitmentdata.json'
 
-//import fs from 'fs'
-//import path from 'path'
+import fs from 'fs'
+import path from 'path'
 
  test.skip("json test 1",async({page})=>{
     await page.goto("https://opensource-demo.orangehrmlive.com/");

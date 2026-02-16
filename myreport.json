@@ -16,7 +16,8 @@
     "preserveOutput": "always",
     "reporter": [
       [
-        "json"
+        "json",
+        null
       ]
     ],
     "reportSlowTests": {
@@ -46,7 +47,7 @@
     "updateSnapshots": "missing",
     "updateSourceMethod": "patch",
     "version": "1.54.1",
-    "workers": 3,
+    "workers": 1,
     "webServer": null
   },
   "suites": [
@@ -72,12 +73,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 6069,
+                  "duration": 8024,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2025-11-19T06:31:51.673Z",
+                  "startTime": "2026-02-12T06:18:39.119Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -95,8 +96,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2025-11-19T06:31:49.043Z",
-    "duration": 9481.773,
+    "startTime": "2026-02-12T06:18:36.637Z",
+    "duration": 11374.357,
     "expected": 1,
     "skipped": 0,
     "unexpected": 0,

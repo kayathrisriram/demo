@@ -4,6 +4,10 @@ test.use({storageState:'./login.json'})//link
 
 test('storage state',async({page})=>{
     
-await page.goto('https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index')
-await page.waitForTimeout(5000)
+    await page.locator('//*[@class="inventory_item"]')
+    .filter({hasText:'Sauce Labs Backpack'})
+    .getByRole("button")
+    .click();
+
+
 })

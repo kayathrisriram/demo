@@ -17,12 +17,7 @@ test.beforeEach("Before each test",async()=>{
     // await page.getByRole('button').click();
 })
 
-test.skip( "Test 1",async()=>{
-    await page.locator('//*[@class="inventory_item"]')
-    .filter({hasText:'Sauce Labs Backpack'})
-    .getByRole("button")
-    .click();
-})
+
 
 test.describe("describe",async()=>{
     test.beforeAll("beforeeach inside describe",async()=>{
@@ -30,33 +25,32 @@ test.describe("describe",async()=>{
     })
     test.beforeEach("beforeeach inside describe",async()=>{
         console.log("*****Before each inside describe****")
-    await page.goto("https://opensource-demo.orangehrmlive.com/");
-    await page.getByPlaceholder("Username").fill("Admin");
-    await page.getByPlaceholder("Password").fill("admin123");
-    await page.getByRole('button',{name:/Login/}).click()
+    // await page.goto("https://opensource-demo.orangehrmlive.com/");
+    // await page.getByPlaceholder("Username").fill("Admin");
+    // await page.getByPlaceholder("Password").fill("admin123");
+    // await page.getByRole('button',{name:/Login/}).click()
+    })
+    test("test 1 inside describe block",async()=>{
+        console.log("executin test1 inside describe block")
+        //await page.getByRole('listitem').filter({hasText:'PIM'}).click();
     })
     test("test 2 inside describe block",async()=>{
-        await page.getByRole('listitem').filter({hasText:'PIM'}).click();
-    })
-    test("test 3 inside describe block",async()=>{
-        
-        await page.getByRole('listitem').filter({hasText:'Leave'}).click();
+        console.log("executin test2 inside describe block")
+        //await page.getByRole('listitem').filter({hasText:'Leave'}).click();
     })
    
-test.afterEach("After each inside describe all",async()=>{
+    test.afterEach("After each inside describe all",async()=>{
     console.log("*****After each inside describe****")
 
-    await page.locator('//span[@class="oxd-userdropdown-tab"]').click();
-    await page.locator('//a[text()="Logout"]').click()
+    // await page.locator('//span[@class="oxd-userdropdown-tab"]').click();
+    // await page.locator('//a[text()="Logout"]').click()
 })
-test.afterAll("afterall inside describe",async()=>{
-    console.log("***** AfterAll inside describe****")
+    test.afterAll("afterall inside describe",async()=>{
+    console.log("***** After All inside describe****")
 })
-})//end of describe 
+})//end of test describe 
 
-test.skip("Test4",async()=>{
-    await page.locator(".bm-burger-button").isVisible()
-})
+
 
 test.afterEach("After each test",async()=>{
     console.log("*****After each test****")

@@ -14,7 +14,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',//k:v
   expect:{
-    timeout:12000,//default - 5sec -5000 
+    timeout:10000,//default - 5sec -5000 
   },
   /* Run tests in files in parallel */
   fullyParallel: false,//boolean
@@ -25,18 +25,17 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : 1,//condition ? a:b //3 to 4 - cpu threshhold
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: 'html',
+  //reporter: 'json',
   //reporter:[['html',{open:'on-failure'}]],
-  //reporter:[['./customreport.ts']],
   //reporter:"allure-playwright",
-  //reporter:[['allure-playwright',{outputFolder:"MyAllureResult"}]],
+  reporter:[['allure-playwright',{outputFolder:"MyAllureResult"}]],
   //reporter:[['json',{outputFile:'myjson.json'}]],
   //reporter:process.env.CI?'blob':'html',
   //reporter:[['list'],['html',{open:'always'}],['line']],
 
 
   
-  //timeout:1000,//default -30000ms (30sec)
+  //timeout:60000,//default -30000ms (30sec)
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */

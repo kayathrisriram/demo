@@ -1,2 +1,0 @@
-"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
-"","6261","launch chromium browser","chromium","Fri Nov 21 11:17:56 IST 2025","passed","Fri Nov 21 11:18:02 IST 2025","","launchbrowser.spec.ts","",""

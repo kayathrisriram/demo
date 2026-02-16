@@ -3,7 +3,7 @@ import dt from "../TestData/pomdata.json"
 import {URL} from "../constants/url"
 
 export class LoginFunctionality {
-    page:Page
+    readonly page:Page
     static pageurl=URL.baseURL//https://automationexercise.com/login
     private loginclick:Locator
     private username:Locator
@@ -14,14 +14,14 @@ export class LoginFunctionality {
     constructor(page:Page)
     {
         this.page=page;
-        this.loginclick=page.getByRole('link',{name:' Signup / Login'})
-        this.username=page.locator("//input[@data-qa='login-email']")
-        this.password=page.locator('input[data-qa="login-password"]')
+        this.loginclick=page.getByRole('link',{name:' Signup / Login'})//builtin
+        this.username=page.locator("//input[@data-qa='login-email']")//xpath
+        this.password=page.locator('input[data-qa="login-password"]')//css
         this.submitbutton=page.getByRole('button',{name:'Login'})
         this.loggedin=page.getByRole('link',{name:" Logout"})
     }
     async launchApp(){
-        await this.page.goto(LoginFunctionality.pageurl)
+        await this.page.goto(LoginFunctionality.pageurl)//await page.goto("https://automationexercise.com/")
         await this.page.waitForLoadState('load')
     }
     async login(){
