@@ -5,8 +5,8 @@ test("mouseactions",async({page})=>{
 
     //approach1
     await page.evaluate(()=>{
-      window.scrollBy(0,80)//vertically
-      window.scrollBy(2,0)//
+      window.scrollBy(0,80)//vertically(x,y)=(0,100)
+      window.scrollBy(2,0)//(x,y)=>(500,0)
     })
 
 
@@ -17,10 +17,10 @@ test("mouseactions",async({page})=>{
   
 //bounding box - approach 3
     let val=page.locator('#country')
-    const box=await val.boundingBox();
+    const box=await val.boundingBox();// position x ,y 
     if(box){
-    console.log(box.x);//6
-    console.log(box.y);//600
+    console.log(box.x);//6 - x coordinates - hori scroll
+    console.log(box.y);//600 - y coord ,verti scroll
     await page.mouse.wheel(0,box.y);
     }
     await page.waitForTimeout(10000)

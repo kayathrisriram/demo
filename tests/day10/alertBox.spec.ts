@@ -2,52 +2,19 @@ import {expect, test} from '@playwright/test'
 
 
 
-test("Simple Alert",async({page})=>{
+test.only("Simple Alert",async({page})=>{
  await page.goto('https://testautomationpractice.blogspot.com/')
-//handling popup .on() or .once()
+ //handling the event - page.on()
 
-
- page.on('dialog',async (dialog)=>{
- console.log(dialog.type())//simple alert
- console.log(dialog.message())//I am an alert box!
- await dialog.accept();
+page.on('dialog',async(dia)=>
+   {
+ console.log(dia.type())//simple alert
+ console.log(dia.message())//I am an alert box!
+ await dia.accept();//clicking on "ok" button
  })
 
- await page.click("button:has-text('Simple Alert')")
- 
- 
- await page.click("button:has-text('Simple Alert')")//error - event not handled - ok
- page.once('dialog',async (dialog)=>{
-    console.log(dialog.type())//simple alert
-    console.log(dialog.message())//I am an alert box!
-    await dialog.dismiss();
-    })
- await page.click("button:has-text('Simple Alert')")//page.locator().click()- cancel //accepting
-
+ await page.click("button:has-text('Simple Alert')")// trigger the event 
 })
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 test("confirmation Alert",async({page})=>{
     await page.goto('https://testautomationpractice.blogspot.com/')
@@ -55,13 +22,13 @@ test("confirmation Alert",async({page})=>{
 
     page.on('dialog',async (dialog)=>{
     console.log(dialog.type())//confirmation alert
-    console.log(dialog.message())//Press a button!
-    expect(dialog.message()).toContain('Press a button!')
-    await dialog.dismiss();//cancel
-    //await dialog.accept();//ok 
+    console.log(dialog.message())// information inside the alert
+    expect(dialog.message()).toContain('Press a button!')//assertion
+    await dialog.dismiss();//cancell
+    //await dialog.accept();//ok
     })
 
-    await page.click("button:has-text('Confirmation Alert')")
+    await page.click("button:has-text('Confirmation Alert')")//trigerring the event
     await page.waitForTimeout(5000)
    })
 
@@ -71,10 +38,10 @@ test("confirmation Alert",async({page})=>{
     await page.goto('https://testautomationpractice.blogspot.com/')
 
     page.on('dialog',async (dialog)=>{
-    console.log(dialog.type())//prompt alert
-    console.log(dialog.message())//
-    console.log(dialog.defaultValue())//to get the default value available in the input box of alert
-    await dialog.accept("test");
+    console.log(dialog.type())//
+    console.log(dialog.message())//info
+    console.log(dialog.defaultValue())//harry potter
+    await dialog.accept("test");//textbox
     //await dialog.dismiss("test");
     })
     await page.click("button:has-text('Prompt Alert')")

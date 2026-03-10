@@ -3,6 +3,7 @@ let browser:Browser;
 let context:BrowserContext;
 let page:Page;
 
+
 test.beforeAll("Before All test",async()=>{
     browser= await chromium.launch({headless:false});
     context=await browser.newContext();
@@ -17,6 +18,16 @@ test.beforeEach("Before each test",async()=>{
     // await page.getByRole('button').click();
 })
 
+
+
+test("test 1 outside describe block",async()=>{
+    console.log("executin test1 inside describe block")
+   
+})
+test("test 2 outside describe block",async()=>{
+    console.log("executin test2 inside describe block")
+   
+})
 
 
 test.describe("describe",async()=>{

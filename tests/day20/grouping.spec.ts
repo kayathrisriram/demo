@@ -8,8 +8,6 @@ test("Login test@UI",async({page})=>{
     await page.getByRole('button').click();
 })
 
-
-
 //tagging as additional  object 
 test("logout",
     {tag:"@Smoke"},

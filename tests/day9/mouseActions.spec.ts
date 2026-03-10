@@ -19,7 +19,7 @@ test('right click',async({page})=>{
     await page.goto('https://www.snapdeal.com')
     const fashion =await page.locator('//span[text()="Home & Kitchen"]')
   
-    await fashion.click({button:'right'})
+    await fashion.click({button:'right'})//{k:v} - >right click 
 
     await page.waitForTimeout(5000)
    
@@ -45,8 +45,8 @@ test('double click',async({page})=>{
 test("drag and drop",async({page})=>{
     await page.goto('https://testautomationpractice.blogspot.com/')
    
-    const ele1=await page.locator("#draggable")
-    const ele2=await page.locator("#droppable")
+    const ele1=await page.locator("#draggable")//target ele
+    const ele2=await page.locator("#droppable")//target location
     
     await ele1.dragTo(ele2)//dragagble ele.dragTo(traget location )
    

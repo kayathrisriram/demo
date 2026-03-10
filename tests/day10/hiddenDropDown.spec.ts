@@ -1,6 +1,6 @@
 import {chromium, test} from '@playwright/test'
 
-test("Filtering ",async () =>
+test("hidden drop down ",async () =>
 {
     const browser= await chromium.launch();
     const context=await browser.newContext();
@@ -13,7 +13,7 @@ test("Filtering ",async () =>
 
 
     await page.locator("//label[text()='Job Title']//following::div[@class='oxd-select-text--after'][1]").click();
-    const values=await page.$$('[role="listbox"] >div> span') //page.locator() or page.$()
+    const values=await page.$$('[role="listbox"] >div> span') 
     for(let val of values)
         {
         const option=await val.textContent();
